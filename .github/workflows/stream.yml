@@ -32,7 +32,7 @@ jobs:
       contents: write
     strategy:
       matrix:
-        buildtarget: ['26', '27']
+        buildtarget: ['26', '27', '28']
       fail-fast: false
     steps:
       - name: Show workflow information

@@ -126,7 +126,7 @@ index 157eafb29d00f6..386c28f3dc08de 100644
  	}
  	return
 diff --git a/src/runtime/os_windows.go b/src/runtime/os_windows.go
-index 59ca989f1ddb8c..58f3ac2dd5da2d 100644
+index c12d7507d85e5e..739f89bb8e3869 100644
 --- a/src/runtime/os_windows.go
 +++ b/src/runtime/os_windows.go
 @@ -126,8 +126,8 @@ var (
@@ -285,10 +285,10 @@ index 59ca989f1ddb8c..58f3ac2dd5da2d 100644
 +	return osVersionInfo.majorVersion, osVersionInfo.minorVersion, osVersionInfo.buildNumber
 +}
 diff --git a/src/runtime/proc.go b/src/runtime/proc.go
-index 522a0e8163172e..fa46c093c51e16 100644
+index d7833744d8c228..64c16f75d09ac5 100644
 --- a/src/runtime/proc.go
 +++ b/src/runtime/proc.go
-@@ -8239,3 +8239,5 @@ func doInit1(t *initTask) {
+@@ -8292,3 +8292,5 @@ func doInit1(t *initTask) {
  		t.state = 2 // initialization done
  	}
  }
@@ -308,7 +308,7 @@ index 4271fe7fadf3f1..84c291c52f42d8 100644
  			r = int64(float64(nowTicks-ticks.startTicks) * 1e9 / float64(nowTime-ticks.startTime))
  			if r == 0 {
 diff --git a/src/runtime/sys_windows_386.s b/src/runtime/sys_windows_386.s
-index 0f1fa626cdf33a..2fbbf0b1bb336c 100644
+index 0f1fa626cdf33a..a8955c13da6e8d 100644
 --- a/src/runtime/sys_windows_386.s
 +++ b/src/runtime/sys_windows_386.s
 @@ -6,6 +6,7 @@
@@ -319,8 +319,8 @@ index 0f1fa626cdf33a..2fbbf0b1bb336c 100644
  
  // faster get/set last error
  TEXT runtime·getlasterror(SB),NOSPLIT,$0
-@@ -189,6 +190,23 @@ TEXT runtime·nanotime2(SB),NOSPLIT,$24-8
- 	MOVL	DX, ret_hi+4(FP)
+@@ -203,3 +204,20 @@ TEXT nanotime_trampoline<>(SB),NOSPLIT,$8-4
+ 	MOVL	CX, 0x34(FS)
  	RET
  
 +TEXT runtime·nanotimel(SB),NOSPLIT,$0-8
@@ -340,9 +340,6 @@ index 0f1fa626cdf33a..2fbbf0b1bb336c 100644
 +	MOVL	DX, ret_hi+4(FP)
 +	RET
 +
- // Called on the system stack using the C calling convention. Adapt the
- // stdcall callee's stack cleanup and preserve the caller's LastError.
- TEXT nanotime_trampoline<>(SB),NOSPLIT,$8-4
 diff --git a/src/runtime/sys_windows_amd64.s b/src/runtime/sys_windows_amd64.s
 index 7092c607e9a9a3..cf421e60fc2187 100644
 --- a/src/runtime/sys_windows_amd64.s
@@ -367,7 +364,7 @@ index 7092c607e9a9a3..cf421e60fc2187 100644
 +	MOVQ	AX, ret+0(FP)
 +	RET
 diff --git a/src/runtime/sys_windows_arm64.s b/src/runtime/sys_windows_arm64.s
-index 7b4e6b90f275fc..3ea499749b27e5 100644
+index 7b4e6b90f275fc..b8b1eb55898bac 100644
 --- a/src/runtime/sys_windows_arm64.s
 +++ b/src/runtime/sys_windows_arm64.s
 @@ -6,6 +6,7 @@
@@ -378,7 +375,7 @@ index 7b4e6b90f275fc..3ea499749b27e5 100644
  #include "cgo/abi_arm64.h"
  
  // Offsets into Thread Environment Block (pointer in R18)
-@@ -161,3 +162,10 @@ TEXT runtime·nanotime2<ABIInternal>(SB),NOSPLIT,$40-0
+@@ -161,3 +162,11 @@ TEXT runtime·nanotime2<ABIInternal>(SB),NOSPLIT,$40-0
  	MUL	R1, R0
  	RET
  
@@ -389,6 +386,7 @@ index 7b4e6b90f275fc..3ea499749b27e5 100644
 +	MUL	R1, R0
 +	MOVD	R0, ret+0(FP)
 +	RET
++
 diff --git a/src/runtime/tracetime.go b/src/runtime/tracetime.go
 index 94e1b29500336e..0405930c172c65 100644
 --- a/src/runtime/tracetime.go

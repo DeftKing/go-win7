@@ -6,7 +6,7 @@
 
 ## 说明
 
-该包含补丁的 Go SDK 可本身可以运行于部分到达支持条件的老系统上，并且其编译出来的二进制也可以在受支持的老系统上运行，包含 **Windows Server 2008 R2 SP1 + 便利性汇总更新**、**Windows 7 SP1 + 便利性汇总更新**、**Windows Server 2012 with rollups**、**Windows Server 2012 R2 with April 2014 Update (KB2919355)** 以及 **Windows 8.1 with April 2014 Update (KB2919355)**，仅修复了 [Go](https://github.com/golang/go) 中使其无法在这些操作系统中运行的部分。
+该包含补丁的 Go SDK 可本身可以运行于部分到达支持条件的老系统上，并且其编译出来的二进制也可以在受支持的老系统上运行，包含 **Windows Server 2008 R2 SP1 + 便利性汇总更新**、**Windows 7 SP1 + 便利性汇总更新**、**Windows Server 2012 with rollups**、**Windows Server 2012 R2 with April 2014 Update (KB2919355)** 以及 **Windows 8.1 with April 2014 Update (KB2919355)**，修复了 [Go](https://github.com/golang/go) 中使其无法在这些操作系统中运行的部分。
 
 该 SDK 可用于构建需要在以上列出的操作系统中运行的 Go 二进制。官方新 SDK 构建的二进制无法在这些操作系统中正常运行。可自由取用该带补丁的 SDK 来构建对应的二进制。
 
@@ -194,4 +194,3 @@
 - 修复 PE 头部最小加载版本为 Windows NT 10.0 后的问题
 - 当 `QueryInterruptTimePrecise` 不可用时部分回落到 `KUSER_SHARED_DATA.InterruptTime`
 - 使用 `BCryptGenRandom` 替换 `ProcessPrng`
-- 修复因移除针对旧版 Windows 控制台的额外措施导致可能发生的控制台异常
